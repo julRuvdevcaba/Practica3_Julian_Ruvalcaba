@@ -1,0 +1,32 @@
+/* Cada label ocupa su propia línea */
+label {
+    display: block;
+    margin-top: 10px;
+}
+
+/* El input ocupa todo el ancho disponible */
+input {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 4px;
+    padding: 4px;
+}
+
+/* Separación del grupo de botones */
+.botones {
+    margin-top: 12px;
+}
+
+.botones button {
+    margin-right: 8px;
+}
+
+/* Contenedor del resultado */
+.resultado {
+    margin-top: 14px;
+}
+
+/* Mensajes de error en rojo */
+.error {
+    color: red;
+}

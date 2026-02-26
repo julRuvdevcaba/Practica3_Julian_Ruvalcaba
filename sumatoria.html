@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sumatoria</title>
+</head>
+<body>
+    <h1>Sumatoria de 1 hasta n</h1>
+
+    <!-- entrada de número por parte del usuario -->
+    <label for="n">Ingrese un número entero positivo (n):</label>
+    <input type="number" id="n">
+    <!-- botón que dispara el cálculo -->
+    <button onclick="calcularSumatoria()">Calcular</button>
+    <!-- contenedor donde se mostrará el resultado -->
+    <div id="resultado"></div>
+
+    <script>
+        // función que suma todos los enteros desde 1 hasta n
+        function calcularSumatoria() {
+            const n = document.getElementById('n').value; // leer valor del input
+            let sumatoria = 0; // acumulador inicial
+            for (let i = 1; i <= n; i++) {
+                sumatoria += i; // agregar cada número al acumulador
+            }
+            // mostrar el resultado en el div correspondiente (usando innerHTML)
+            document.getElementById('resultado').innerHTML = `La sumatoria de 1 hasta ${n} es: ${sumatoria}`;
+        }
+    </script>
+
+</body>
+</html>

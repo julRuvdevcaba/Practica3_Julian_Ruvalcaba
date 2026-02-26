@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factorial</title>
+</head>
+<body>
+    <h1>Calcular el factorial de 1 hasta n</h1>
+    <!-- campo donde el usuario ingresa el número cuyo factorial desea calcular -->
+    <label for="n">Ingrese un número entero positivo (n):</label>
+    <input type="number" id="n">
+    <!-- al hacer clic se ejecuta la función definida más abajo -->
+    <button onclick="calcularFactorial()">Calcular</button>
+    <!-- zona para mostrar mensaje de error o resultado del cálculo -->
+    <div id="resultado" style="margin-top:1em;"></div>
+
+    <script>
+        // función principal que recoge el valor, valida y calcula el factorial
+        function calcularFactorial() {
+            // referencias a los elementos de la página
+            const nInput = document.getElementById('n');
+            const resultado = document.getElementById('resultado');
+            // convertir el valor ingresado en un entero base 10
+            const n = parseInt(nInput.value, 10);
+
+            // validación: debe ser un número entero no negativo
+            if (isNaN(n) || n < 0) {
+                resultado.innerHTML = "Por favor, ingrese un número entero positivo.";
+                return; // detener ejecución si la entrada no es válida
+            }
+
+            // cálculo del factorial mediante un bucle for
+            let factorial = 1;
+            for (let i = 1; i <= n; i++) {
+                factorial *= i; // multiplicar sucesivamente
+            }
+
+            // mostrar resultado formateado en el div correspondiente (usando innerHTML)
+            resultado.innerHTML = `El factorial de ${n} es: ${factorial}`;
+        }
+    </script>
+</body>
+</html>
